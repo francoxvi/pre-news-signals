@@ -1,0 +1,25 @@
+{
+  "last_updated": "2026-12-09 22:46 UTC",
+  "signals": [
+    {
+      "event": "US Consumer Price Index (CPI) YoY",
+      "time": "2026-12-10 02:46 UTC",
+      "impact": "HIGH",
+      "estimate": 3.1,
+      "previous": 3.2,
+      "signal": "BUY XAUUSD / SELL USD",
+      "confidence": "78%",
+      "analysis": "Forecast (3.1) < Previous (3.2): Cooling inflation forecast supports Gold upside."
+    },
+    {
+      "event": "Non-Farm Payrolls (NFP)",
+      "time": "2026-12-11 02:46 UTC",
+      "impact": "HIGH",
+      "estimate": 185,
+      "previous": 175,
+      "signal": "SELL XAUUSD / BUY US30",
+      "confidence": "72%",
+      "analysis": "Stronger forecast (185 vs 175) favors USD strength & indices."
+    }
+  ]
+}
