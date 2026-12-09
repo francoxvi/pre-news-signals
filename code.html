@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre-News Signal Terminal</title>
+  <style>
+    body { background: #0b0e14; color: #e2e8f0; font-family: system-ui, sans-serif; margin: 0; padding: 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 1.4rem; color: #38bdf8; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: #131722; border: 1px solid #1e293b; border-radius: 8px; padding: 16px; margin-bottom: 15px; }
+    .badge { padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.8rem; }
+    .buy { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    .sell { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .neutral { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+    .meta { font-size: 0.85rem; color: #94a3b8; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚡ Pre-Event News Signal Terminal</h1>
+    <span id="updated" class="meta">Loading feed...</span>
+  </header>
+
+  <div class="grid">
+    <div>
+      <h2>Upcoming High-Impact Signals</h2>
+      <div id="signals-container"></div>
+    </div>
+    <div>
+      <h2>Live XAUUSD Chart (SAST)</h2>
+      <div class="card" style="height: 520px; padding: 0; overflow: hidden;">
+        <iframe src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=60&theme=dark&style=1&timezone=Africa%2FJohannesburg" width="100%" height="100%" frameborder="0"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function loadSignals() {
+      try {
+        const res = await fetch('signals.json?t=' + Date.now());
+        const data = await res.json();
+        document.getElementById('updated').textContent = 'Last Updated: ' + data.last_updated;
+        const container = document.getElementById('signals-container');
+        container.innerHTML = data.signals.map(s => {
+          const cls = s.signal.includes('BUY XAUUSD') ? 'buy' : (s.signal.includes('SELL XAUUSD') ? 'sell' : 'neutral');
+          return `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>${s.event}</strong>
+                <span class="badge ${cls}">${s.signal}</span>
+              </div>
+              <div class="meta">⏰ ${s.time} | Forecast: <b>${s.estimate}</b> | Previous: <b>${s.previous}</b> | Confidence: <b>${s.confidence}</b></div>
+              <p style="margin: 8px 0 0; font-size: 0.9rem; color: #cbd5e1;">${s.analysis}</p>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        document.getElementById('signals-container').innerHTML = '<div class="card">Run the GitHub Action once to generate your first signals.</div>';
+      }
+    }
+    loadSignals();
+  </script>
+</body>
+</html>
