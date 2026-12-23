@@ -1,9 +1,9 @@
 {
-  "last_updated": "2026-12-23 11:31 UTC",
+  "last_updated": "2026-12-23 12:38 UTC",
   "signals": [
     {
       "event": "US Consumer Price Index (CPI) YoY",
-      "time": "2026-12-23 15:31 UTC",
+      "time": "2026-12-23 16:38 UTC",
       "impact": "HIGH",
       "estimate": 3.1,
       "previous": 3.2,
@@ -13,7 +13,7 @@
     },
     {
       "event": "Non-Farm Payrolls (NFP)",
-      "time": "2026-12-24 15:31 UTC",
+      "time": "2026-12-24 16:38 UTC",
       "impact": "HIGH",
       "estimate": 185,
       "previous": 175,
